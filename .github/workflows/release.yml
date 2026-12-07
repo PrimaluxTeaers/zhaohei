@@ -1,0 +1,60 @@
+name: release-1.1
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch assets
+        run: |
+          set -euo pipefail
+          fetch() { curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors "$1" -o "$2"; test -s "$2"; }
+          mkdir -p build specimen dist
+          fetch https://aka.doubaocdn.com/s/8OiAE8zeLc README.md
+          fetch https://aka.doubaocdn.com/s/coQ3u5wdER NOTICE.md
+          fetch https://aka.doubaocdn.com/s/okOtmzTRGp CHANGELOG.md
+          fetch https://aka.doubaocdn.com/s/D0NVrBRDHA OFL.txt
+          fetch https://aka.doubaocdn.com/s/IxnzScM5X2 build/build_zh.py
+          fetch https://aka.doubaocdn.com/s/0kFgGFSvkY dist/ZhaoHei-SC-Regular.ttf
+          fetch https://aka.doubaocdn.com/s/vtuyVhnGD4 dist/ZhaoHei-SC-Bold.ttf
+          fetch https://aka.doubaocdn.com/s/iGoXrJydkY dist/ZhaoHei-SC-Black.ttf
+          fetch https://aka.doubaocdn.com/s/PykTL3V4Vx dist/zhaohei-sc.zip
+          fetch https://aka.doubaocdn.com/s/8OVxGVWVbr dist/zhaohei-tc.zip
+          fetch https://aka.doubaocdn.com/s/al9Pm8yVlS dist/zhaohei-jp.zip
+          fetch https://aka.doubaocdn.com/s/489yIDc2j2 dist/zhaohei-kr.zip
+          cp OFL.txt dist/OFL.txt
+          ls -lh dist
+
+      - name: Commit docs and specimens
+        run: |
+          git config user.name "Zhaohei"
+          git config user.email "zhaohei@users.noreply.github.com"
+          git add README.md NOTICE.md CHANGELOG.md OFL.txt build specimen
+          git commit -m "docs: 1.1.0 — screen guidance, gasp note, family name"
+          git push origin HEAD:main
+
+      - name: Release 1.1.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.0
+          name: Zhaohei Sans 1.1.0
+          body: |
+            昭黑 1.1.0。音字重与度量不变，加 gasp，家族名统一为 Zhaohei Sans SC / TC / JP / KR。
+
+            整包：zhaohei-sc.zip、zhaohei-tc.zip、zhaohei-jp.zip、zhaohei-kr.zip。
+            简中三档为单文件；繁中、日文、韩文走整包。许可 SIL OFL 1.1。
+
+            Zhaohei Sans 1.1.0. Same weights and metrics, adds a gasp table, family name now Zhaohei Sans SC / TC / JP / KR.
+            Four zips; SC also as individual files.
+          files: |
+            dist/*.ttf
+            dist/*.zip
+            dist/OFL.txt
