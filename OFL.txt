@@ -4,17 +4,12 @@ Copyright 2026 Zhaohei Sans Project (derivative modifications).
 
 Zhao Hei (昭黑) is a derivative work of Noto Sans CJK,
 modified in the following ways: static weight instances, punctuation advance width,
-vertical metrics, and one CJK glyph replaced for cross-region glyph-shape unification
-(Zhao Hei TC, U+9AA8). The reserved font names 'Source' and 'Noto' are not used by
-these derivatives.
+vertical metrics, gasp table. One CJK glyph replaced in the TC build for cross-region
+glyph-shape unification (U+9AA8). The reserved font name 'Source' and the trademark
+'Noto' are not used by this derivative.
 
-This Font Software is licensed under the SIL Open Font License,
-Version 1.1.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
 
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
-
------------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
 

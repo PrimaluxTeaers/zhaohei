@@ -8,9 +8,18 @@
 
 屏幕上的一行字，停留不到两秒。昭黑把能省的空间都省给字本身：标点压半角、行距收紧、字重从 700 起步。
 
-## 名字
+## 1.1 改了什么
 
-昭是明亮，黑是黑体。合起来就是“黑底上的亮字”——字幕原本的样子。英文名走拼音 `Zhaohei Sans`，图的是检索唯一；双关只在汉字里成立，`Bright on black` 是给读不懂汉字的人的一句解释，不是翻译。
+**家族名统一。** 1.0 的家族名是 `Zhao Hei SC`（两个词），1.1 改成 `Zhaohei Sans SC`，跟仓库名、检索串对齐。装过旧版的，先在系统里删掉旧家族，再装新的，否则字体列表里会出现两份。
+
+**加了 gasp 表。** 全域强制灰度抗锯齿，小字号不被切成黑白两档。
+
+**没动的。** 字重仍是 400 / 700 / 900，标点仍是半角，度量仍是 880 / -240。
+
+## 屏幕档
+
+- 480p：用 700 或 900，字号不低于 20px，黑边 2px。400 在 480p 发虚。
+- 720p：三档都站得住，400 不低于 24px，700 / 900 不低于 20px。
 
 ## 改了什么
 
@@ -28,7 +37,7 @@
 
 ## 下载
 
-Releases 里 TC / JP / KR 各一包（`zhaohei-tc.zip`、`zhaohei-jp.zip`、`zhaohei-kr.zip`），简中三档以单文件挂在资产里，只要一档可以直接下。每包三档字重，附 OFL。
+Releases 按字形分四包：`zhaohei-sc`、`zhaohei-tc`、`zhaohei-jp`、`zhaohei-kr`。每包三档字重，附 OFL。资产里也挂了单文件，只要一档可以直接下。
 
 ## 字符覆盖
 
@@ -79,8 +88,6 @@ SIL Open Font License 1.1。上游为 Noto Sans CJK（Adobe + Google），保留
 ## English
 
 **Zhaohei Sans** is a sans for subtitles and on-screen text. Four regional orthographies (SC, TC, JP, KR), three static weights, derived from Noto Sans CJK.
-
-**Name.** 昭 (zhāo) is bright, 黑 (hēi) is black, as in 黑体, the sans category. Together: bright on black — exactly what a subtitle is. The Latin form is pinyin, picked so the string is unique; the pun only exists in Chinese, and *Bright on black* states it for readers who cannot read the characters.
 
 A line of subtitle stays on screen for under two seconds. Everything that can yield space yields it to the glyphs: punctuation cut to half an em, line gap tightened, weights starting at 700.
 
