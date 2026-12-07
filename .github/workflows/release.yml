@@ -26,10 +26,10 @@ jobs:
           fetch https://aka.doubaocdn.com/s/0kFgGFSvkY dist/ZhaoHei-SC-Regular.ttf
           fetch https://aka.doubaocdn.com/s/vtuyVhnGD4 dist/ZhaoHei-SC-Bold.ttf
           fetch https://aka.doubaocdn.com/s/iGoXrJydkY dist/ZhaoHei-SC-Black.ttf
-          fetch https://aka.doubaocdn.com/s/PykTL3V4Vx dist/zhaohei-sc.zip
-          fetch https://aka.doubaocdn.com/s/8OVxGVWVbr dist/zhaohei-tc.zip
-          fetch https://aka.doubaocdn.com/s/al9Pm8yVlS dist/zhaohei-jp.zip
-          fetch https://aka.doubaocdn.com/s/489yIDc2j2 dist/zhaohei-kr.zip
+          fetch https://aka.doubaocdn.com/s/yPsVjGD8mq dist/zhaohei-sc.zip
+          fetch https://aka.doubaocdn.com/s/dmZk92SvIt dist/zhaohei-tc.zip
+          fetch https://aka.doubaocdn.com/s/04nl2Pu2Uj dist/zhaohei-jp.zip
+          fetch https://aka.doubaocdn.com/s/2V5wgvmRN0 dist/zhaohei-kr.zip
           cp OFL.txt dist/OFL.txt
           ls -lh dist
 
@@ -38,8 +38,12 @@ jobs:
           git config user.name "Zhaohei"
           git config user.email "zhaohei@users.noreply.github.com"
           git add README.md NOTICE.md CHANGELOG.md OFL.txt build specimen
-          git commit -m "docs: 1.1.0 — screen guidance, gasp note, family name"
-          git push origin HEAD:main
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: 1.1.0"
+            git push origin HEAD:main
+          else
+            echo "nothing to commit"
+          fi
 
       - name: Release 1.1.0
         uses: softprops/action-gh-release@v2
@@ -47,7 +51,7 @@ jobs:
           tag_name: v1.1.0
           name: Zhaohei Sans 1.1.0
           body: |
-            昭黑 1.1.0。音字重与度量不变，加 gasp，家族名统一为 Zhaohei Sans SC / TC / JP / KR。
+            昭黑 1.1.0。字重与度量不变，加 gasp，家族名统一为 Zhaohei Sans SC / TC / JP / KR。
 
             整包：zhaohei-sc.zip、zhaohei-tc.zip、zhaohei-jp.zip、zhaohei-kr.zip。
             简中三档为单文件；繁中、日文、韩文走整包。许可 SIL OFL 1.1。
