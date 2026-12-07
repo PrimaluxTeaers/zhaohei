@@ -8,6 +8,10 @@
 
 屏幕上的一行字，停留不到两秒。昭黑把能省的空间都省给字本身：标点压半角、行距收紧、字重从 700 起步。
 
+## 名字
+
+昭是明亮，黑是黑体。合起来就是“黑底上的亮字”——字幕原本的样子。英文名走拼音 `Zhaohei Sans`，图的是检索唯一；双关只在汉字里成立，`Bright on black` 是给读不懂汉字的人的一句解释，不是翻译。
+
 ## 改了什么
 
 **标点。** 十一类中文标点从全角 1000 压到 500 em，引号贴向文字，逗号句号按字面位置放。同一句 16 字，源字体排出来 704px，昭黑 594px，少 15.6%。这不是审美选择，是行宽换算出来的字数。
@@ -75,6 +79,8 @@ SIL Open Font License 1.1。上游为 Noto Sans CJK（Adobe + Google），保留
 ## English
 
 **Zhaohei Sans** is a sans for subtitles and on-screen text. Four regional orthographies (SC, TC, JP, KR), three static weights, derived from Noto Sans CJK.
+
+**Name.** 昭 (zhāo) is bright, 黑 (hēi) is black, as in 黑体, the sans category. Together: bright on black — exactly what a subtitle is. The Latin form is pinyin, picked so the string is unique; the pun only exists in Chinese, and *Bright on black* states it for readers who cannot read the characters.
 
 A line of subtitle stays on screen for under two seconds. Everything that can yield space yields it to the glyphs: punctuation cut to half an em, line gap tightened, weights starting at 700.
 
