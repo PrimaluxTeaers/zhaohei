@@ -24,7 +24,7 @@
 
 ## 下载
 
-Releases 按字形分四包：`zhaohei-sc`、`zhaohei-tc`、`zhaohei-jp`、`zhaohei-kr`。每包三档字重，附 OFL。资产里也挂了单文件，只要一档可以直接下。
+Releases 里 TC / JP / KR 各一包（`zhaohei-tc.zip`、`zhaohei-jp.zip`、`zhaohei-kr.zip`），简中三档以单文件挂在资产里，只要一档可以直接下。每包三档字重，附 OFL。
 
 ## 字符覆盖
 
