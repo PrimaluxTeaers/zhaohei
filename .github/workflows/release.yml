@@ -1,4 +1,4 @@
-name: release-1.1
+name: release-1.2
 
 on:
   push:
@@ -19,46 +19,47 @@ jobs:
           set -euo pipefail
           fetch() { for i in $(seq 1 25); do wget -nv -c --tries=2 --timeout=60 -O "$2" "$1" && [ -s "$2" ] && return 0; echo "retry $i: $1"; sleep 4; done; echo "FAILED $1"; return 1; }
           mkdir -p build specimen dist
-          fetch https://aka.doubaocdn.com/s/8OiAE8zeLc README.md
-          fetch https://aka.doubaocdn.com/s/coQ3u5wdER NOTICE.md
-          fetch https://aka.doubaocdn.com/s/okOtmzTRGp CHANGELOG.md
-          fetch https://aka.doubaocdn.com/s/D0NVrBRDHA OFL.txt
-          fetch https://aka.doubaocdn.com/s/IxnzScM5X2 build/build_zh.py
-          fetch https://aka.doubaocdn.com/s/0kFgGFSvkY dist/ZhaoHei-SC-Regular.ttf
-          fetch https://aka.doubaocdn.com/s/vtuyVhnGD4 dist/ZhaoHei-SC-Bold.ttf
-          fetch https://aka.doubaocdn.com/s/iGoXrJydkY dist/ZhaoHei-SC-Black.ttf
-          fetch https://aka.doubaocdn.com/s/yPsVjGD8mq dist/zhaohei-sc.zip
-          fetch https://aka.doubaocdn.com/s/dmZk92SvIt dist/zhaohei-tc.zip
-          fetch https://aka.doubaocdn.com/s/04nl2Pu2Uj dist/zhaohei-jp.zip
-          fetch https://aka.doubaocdn.com/s/2V5wgvmRN0 dist/zhaohei-kr.zip
+          fetch https://aka.doubaocdn.com/s/HdAiiU2UCg README.md
+          fetch https://aka.doubaocdn.com/s/82LlRPJVxe NOTICE.md
+          fetch https://aka.doubaocdn.com/s/ZNqgUHD8t5 CHANGELOG.md
+          fetch https://aka.doubaocdn.com/s/firIvmyqIc OFL.txt
+          fetch https://aka.doubaocdn.com/s/EknsLQobV5 build/build_v12.py
+          fetch https://aka.doubaocdn.com/s/QBvy2dvkPO build/run_v12.py
+          fetch https://aka.doubaocdn.com/s/HUS8INjlFU dist/zhaohei-sc.zip
+          fetch https://aka.doubaocdn.com/s/cU1zsAVL5v dist/zhaohei-tc.zip
+          fetch https://aka.doubaocdn.com/s/yISHhmivqx dist/zhaohei-jp.zip
+          fetch https://aka.doubaocdn.com/s/OXnizREQWr dist/zhaohei-kr.zip
+          cd dist
+          for z in *.zip; do unzip -o -q "$z" -d .; done
+          cd ..
           cp OFL.txt dist/OFL.txt
           ls -lh dist
 
-      - name: Commit docs and specimens
+      - name: Commit docs and scripts
         run: |
           git config user.name "Zhaohei"
           git config user.email "zhaohei@users.noreply.github.com"
           git add README.md NOTICE.md CHANGELOG.md OFL.txt build specimen
           if ! git diff --cached --quiet; then
-            git commit -m "docs: 1.1.0"
+            git commit -m "docs: 1.2.0 [skip ci]"
             git push origin HEAD:main
           else
             echo "nothing to commit"
           fi
 
-      - name: Release 1.1.0
+      - name: Release 1.2.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: Zhaohei Sans 1.1.0
+          tag_name: v1.2.0
+          name: Zhaohei Sans 1.2.0
           body: |
-            昭黑 1.1.0。字重与度量不变，加 gasp，家族名统一为 Zhaohei Sans SC / TC / JP / KR。
+            昭黑 1.2.0。
 
-            整包：zhaohei-sc.zip、zhaohei-tc.zip、zhaohei-jp.zip、zhaohei-kr.zip。
-            简中三档为单文件；繁中、日文、韩文走整包。许可 SIL OFL 1.1。
+            简体版换全量母版重出：码位 30,890 → 44,810，扩展 B 区 54 → 2,108 字。括号、引号、书名号等 17 类标点补压半角，全行 30 类口径统一，同句再省约 21%。删掉上游遗留的 halt / palt——半角已烘进字宽，留着会在开启特性时把标点压成零宽。
 
-            Zhaohei Sans 1.1.0. Same weights and metrics, adds a gasp table, family name now Zhaohei Sans SC / TC / JP / KR.
-            Four zips; SC also as individual files.
+            整包：zhaohei-sc.zip、zhaohei-tc.zip、zhaohei-jp.zip、zhaohei-kr.zip。简中三档另挂单文件。
+
+            Zhaohei Sans 1.2.0. SC rebuilt from the full Noto Sans CJK SC master (44,810 codepoints, 2,108 Ext-B). Brackets and quotes now baked to half-width; halt/palt removed because they would re-squeeze baked punctuation to zero.
           files: |
             dist/*.ttf
             dist/*.zip
