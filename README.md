@@ -100,3 +100,24 @@ Vertical metrics are unified to typo 880/−240 with `USE_TYPO_METRICS` set, so 
 The four files are not interchangeable. SC carries 20,976 Hanzi of the basic block and no Hangul; KR carries 8,138 Hanzi and 11,172 Hangul syllables. A single file covering all four scripts would hit the 65,535 glyph limit.
 
 Licensed under SIL OFL 1.1. Upstream is Noto Sans CJK; the reserved name `Source` and the `Noto` trademark are not used. `NOTICE.md` lists every modification.
+��可商用、可再分发、可嵌入软件与视频，不可单独售卖字体文件。
+
+---
+
+## English
+
+**Zhaohei Sans** is a sans for subtitles and on-screen text. Four regional orthographies (SC, TC, JP, KR), three static weights, derived from Noto Sans CJK.
+
+A line of subtitle stays on screen for under two seconds. Everything that can yield space yields it to the glyphs: punctuation cut to half an em, line gap tightened, weights starting at 700.
+
+Thirty classes of CJK punctuation go from a full em to half an em — the eleven marks (、。，：；！？「『《」』》) plus brackets, quotes and book-title marks. A line that measures 560px upstream measures 440px here at 40px — 21% tighter, three more characters per line.
+
+The SC release is rebuilt from the full Noto Sans CJK SC master: 44,810 codepoints, 2,108 Extension-B characters, 65,535 glyphs. The `halt` / `palt` features are removed, because the half-width advance is already baked into `hmtx`; leaving them in would squeeze punctuation to zero when a renderer enables them.
+
+Weights are 400 / 700 / 900 only. Subtitles should use 700: at 1080p with H.265 at CRF 30, 700 survives and 400 softens. 900 is for motion and close-ups; 400 is for clean plates, large sizes and UI.
+
+Vertical metrics are unified to typo 880/−240 with `USE_TYPO_METRICS` set, so Windows, macOS and Android read the same line height.
+
+The four files are not interchangeable: SC carries 20,976 Hanzi of the basic block and 11,172 Hangul syllables, TC and JP carry no Hangul. A single file covering all four scripts would hit the 65,535 glyph limit.
+
+Licensed under SIL OFL 1.1. Upstream is Noto Sans CJK; the reserved name `Source` and the `Noto` trademark are not used. `NOTICE.md` lists every modification.

@@ -24,3 +24,11 @@
 ## 上游许可
 
 SIL Open Font License 1.1，全文见 `OFL.txt`。本衍生字体同样以 OFL 1.1 发布。
+/ TC / JP / KR`；PostScript 名 `ZhaoHeiSC-Regular` 等不变；中文名 `昭黑 SC / TC / JP / KR`。
+8. **移除可变表**：`fvar`、`gvar`、`avar`、`HVAR`、`MVAR`、`STAT` 均不保留。
+
+除上述「骨」、标点平移与度量外，没有改动字形轮廓，没有删减字符；SC 相对 1.1 因换全量母版而增加码位。
+
+## 上游许可
+
+SIL Open Font License 1.1，全文见 `OFL.txt`。本衍生字体同样以 OFL 1.1 发布。
